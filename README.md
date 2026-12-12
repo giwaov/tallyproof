@@ -1,5 +1,7 @@
 # Tallyproof
 
+[Open the live app](https://tallyproof-gkbv.onrender.com/) · Free hosting may need a moment to wake up.
+
 **Did you receive the full amount?** A read-only USDC payment checker for freelancers and merchants who bill in their own currency and receive money on Solana. Built for the December 2026 Long Tail Consumer Apps track.
 
 ![Invoice and payment check](docs/check.png)
