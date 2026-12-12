@@ -1,0 +1,35 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Tallyproof — Check a Solana payment</title><link rel=stylesheet href=style.css>
+<header><div class=wrap><a href="./" class=brand><svg width="34" height="34" viewBox="0 0 40 40"><path d="M1 3h38v34l-6-4-6 4-7-4-7 4-6-4-6 4Z" fill="#2444eb"/><path d="m10 18 7 7 13-14" stroke="#fff" stroke-width="4" fill="none"/></svg>Tallyproof</a><nav><button id=history>Saved checks <b id=count>0</b></button><button id=help>How it works</button></nav></div></header>
+<main class=wrap>
+<section class=left><div class=kicker><i></i> SOLANA &nbsp; / &nbsp; USDC</div>
+<h1>Did you get<br>the <em>full amount?</em></h1>
+<p class=deck>Check what actually reached your wallet. Paste a transaction link and see exactly how much is still due.</p>
+<div class=modes><button id=live>Check a payment</button><button id=demo>Try a real example ↗</button></div>
+<form id=form>
+<div id=sampleNote hidden>Sample invoice · Public transfer from 12 Dec 2026. Try changing the amount to ₦9,000.</div>
+<label for=amount>Invoice amount</label>
+<div class=money><select id=currency aria-label="Invoice currency"><option>NGN</option><option>USD</option><option>GBP</option><option>EUR</option><option>USDC</option></select><input id=amount inputmode=decimal placeholder="0.00" required maxlength=18></div>
+<div class=hint id=quote></div>
+<label for=wallet>Receiving wallet <small>Public address only</small></label><input id=wallet autocomplete=off placeholder="Your Solana wallet address" required maxlength=48>
+<label for=tx>Transaction link or signature</label><textarea id=tx rows=2 maxlength=900 placeholder="Paste a Solscan link or transaction signature" required></textarea>
+<div class=hint>Split payment? Add up to five links, one per line.</div>
+<details id=advanced><summary>Invoice date &amp; reference</summary><label for=start>Earliest accepted payment · local time</label><input id=start type=datetime-local><label for=ref>Your reference</label><input id=ref placeholder="e.g. Design work, December" maxlength=55></details>
+<div id=issue role=alert></div>
+<button id=run class=primary>Check payment <span>→</span></button>
+<button type=button id=lock>Save invoice &amp; copy payment request</button>
+</form>
+<p id=note role=status></p></section>
+<aside><div class=board>
+<div class=boardhead><span>01 / PAYMENT CHECK</span><span id=tag>PREVIEW</span></div>
+<div class=paper>
+<div class=tear></div>
+<div class=paperhead><span>Tallyproof</span><span id=mark>USDC<br>ON SOLANA</span></div>
+<div id=receipt aria-live=polite></div>
+<div class=barcode></div><div class=stub>CHECK THE TRANSFER &nbsp; • &nbsp; KEEP THE RECORD</div>
+</div>
+<div id=tools hidden><button id=save>Save check</button><button id=copy>Copy summary</button><button id=print>Print / PDF</button></div>
+<p class=caption id=caption></p></div></aside>
+</main>
+<footer class=wrap><span>Read-only · No wallet connection or seed phrase needed.</span><a href="https://www.coingecko.com/en/api" target=_blank rel=noopener>Data by CoinGecko ↗</a></footer>
+<dialog id=dialog><button id=close>Close ×</button><h2 id=title></h2><div id=content></div></dialog>
+<script type=module src=app.mjs></script></html>
